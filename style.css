@@ -1,0 +1,117 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 12px;
+}
+body {
+  color: #222222;
+  font-family: "Geist Mono", monospace;
+}
+h1 {
+  font-size: 2.5rem;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  color: #e0002b;
+}
+a:focus {
+  color: #e0002b;
+  outline-offset: 2px;
+  outline: 1px solid #e0002b;
+}
+.title {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin: 30px auto 20px;
+  padding: 0 6px;
+}
+/* .title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 3px;
+  background: #e0002b;
+  border-radius: 2px;
+} */
+.search-form {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.search-form input {
+  padding: 14px;
+  width: 385px;
+  margin: 0 auto;
+  border: 1.5px solid #f5f5f5;
+  background-color: #fafafa;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.01);
+  transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.search-form input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath stroke='%23000' stroke-width='2' stroke-linecap='round' d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")
+    center / 12px 12px no-repeat;
+  cursor: pointer;
+}
+.search-form input[type="search"]::-ms-clear {
+  display: none;
+}
+.search-form input:focus {
+  border-color: #cacaca;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.05);
+  outline: none;
+}
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 20px;
+}
+.grid section {
+  flex: 0 1 calc((1200px - 40px) / 3);
+  max-width: calc((1200px - 40px) / 3);
+  padding: 20px;
+  border-radius: 5px;
+  background-color: #fafafa;
+}
+
+.grid section h2 {
+  text-align: center;
+  margin: 0px 0px 15px 0px;
+  font-size: 1.4rem;
+}
+.grid section ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  list-style: none;
+  padding: 0;
+  gap: 5px;
+}
+.grid section ul li::before {
+  content: "•";
+  color: #555;
+  display: inline-block;
+  width: 1em;
+}
+.no-match-message {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 1.2rem;
+  color: #e0002b;
+}
+.is-hidden {
+  display: none;
+}
