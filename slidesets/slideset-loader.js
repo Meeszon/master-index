@@ -1,4 +1,15 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Prevent browser's default hash scrolling until content is loaded
+  const hash = window.location.hash;
+  if (hash) {
+    window.location.hash = "";
+    history.replaceState(
+      null,
+      null,
+      window.location.pathname + window.location.search
+    );
+  }
+
   const currentPage = window.location.pathname
     .split("/")
     .pop()
@@ -8,6 +19,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const contentContainer = document.getElementById("content-container");
   const tocContainer = document.getElementById("toc-container");
+
+  // Store the original hash to restore after content loads
+  const originalHash = hash;
 
   marked.setOptions({
     breaks: true,
@@ -31,7 +45,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const tocItems = [];
 
       headings.forEach((heading) => {
-        const id = heading.textContent
+        // Extract text content, trim whitespace, and generate ID
+        const text = heading.textContent.trim();
+        const id = text
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, "-")
           .replace(/^-+|-+$/g, "");
@@ -198,6 +214,50 @@ document.addEventListener("DOMContentLoaded", () => {
         window.addEventListener("scroll", handleScroll, { passive: true });
 
         updateActiveHeading();
+
+        // Handle hash fragment from URL (e.g., from index.html links)
+        const handleHashFragment = () => {
+          const hashToUse = originalHash || window.location.hash;
+          if (hashToUse && hashToUse.length > 1) {
+            const targetId = hashToUse.substring(1);
+            // Wait a bit for DOM to settle
+            setTimeout(() => {
+              const target = document.getElementById(targetId);
+              if (target) {
+                activeHeadingId = targetId;
+                setActiveLink(targetId);
+                isScrolling = true;
+
+                // Restore hash in URL
+                if (originalHash && !window.location.hash) {
+                  history.replaceState(null, null, originalHash);
+                }
+
+                setTimeout(() => {
+                  const rect = target.getBoundingClientRect();
+                  const scrollTop =
+                    window.scrollY +
+                    rect.top -
+                    window.innerHeight * 0.35 +
+                    rect.height / 2;
+
+                  window.scrollTo({
+                    top: scrollTop,
+                    behavior: "smooth",
+                  });
+
+                  setTimeout(() => {
+                    isScrolling = false;
+                    updateActiveHeading();
+                  }, 1000);
+                }, 50);
+              }
+            }, 100);
+          }
+        };
+
+        // Handle hash fragment after content is loaded
+        handleHashFragment();
       } else {
         document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
           anchor.addEventListener("click", function (e) {
@@ -214,6 +274,27 @@ document.addEventListener("DOMContentLoaded", () => {
             }
           });
         });
+
+        // Handle hash fragment from URL even when no TOC items
+        const hashToUse = originalHash || window.location.hash;
+        if (hashToUse && hashToUse.length > 1) {
+          const targetId = hashToUse.substring(1);
+          setTimeout(() => {
+            const target = document.getElementById(targetId);
+            if (target) {
+              // Restore hash in URL
+              if (originalHash && !window.location.hash) {
+                history.replaceState(null, null, originalHash);
+              }
+              setTimeout(() => {
+                target.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                });
+              }, 50);
+            }
+          }, 100);
+        }
       }
 
       const sidebarBackLink = document.querySelector(".back-link-sidebar");
